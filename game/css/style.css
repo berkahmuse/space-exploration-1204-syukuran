@@ -1,0 +1,38 @@
+/* The Glass Ocean — page shell. The game itself is one canvas; this file
+   only centres it on a deep-sea backdrop and keeps it crisp at any size. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1100px 520px at 50% -10%, #16405c 0%, transparent 60%),
+    radial-gradient(900px 600px at 85% 115%, #0b2e3d 0%, transparent 55%),
+    #04121e;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  color: #d9f2f2;
+}
+#stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+#game {
+  width: min(1280px, 100%);
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border-radius: 18px;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(140, 230, 220, 0.22),
+    0 0 90px rgba(45, 190, 190, 0.18);
+  background: #06283d;
+}
+#fallback {
+  max-width: 760px;
+  text-align: center;
+  line-height: 1.55;
+  color: #9fc9cf;
+  margin: 14px auto 0;
+}
+canvas + #fallback { display: none; }
